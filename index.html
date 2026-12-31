@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MÜNCHEN — Stories &amp; Walks in Munich</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232B6A6C'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='18' font-weight='600' fill='%23FAF6F0'%3EM%3C/text%3E%3C/svg%3E"
+  />
+  <meta
+    name="description"
+    content="A friendly, storytelling field journal and interactive map for getting to know Munich one neighborhood, walk, and everyday ritual at a time."
+  />
+
+  <!-- Fonts: Fraunces (warm literary serif) & Plus Jakarta Sans (friendly humanist body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Leaflet & MapLibre GL for OpenFreeMap Vector Map -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""
+  />
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css"
+  />
+
+  <!-- Appearance Mode (applied before paint) -->
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Sticky Friendly Top Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <a href="index.html" class="brand-link">
+          <span class="brand-wordmark">MÜNCHEN</span>
+          <span class="brand-tagline">Stories &amp; walks</span>
+        </a>
+
+        <nav class="nav-pills" aria-label="Primary views">
+          <a href="index.html" class="nav-pill active" aria-current="page">Stories</a>
+          <a href="map.html" class="nav-pill">
+            <span>City Map</span>
+            <span class="nav-pill-badge" data-fav-count-badge hidden></span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="topbar-right">
+        <button
+          type="button"
+          class="top-btn"
+          id="open-shelf-btn"
+          aria-expanded="false"
+          aria-controls="episode-shelf"
+        >
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+            <path d="M4 6h16M4 12h16M4 18h10" />
+          </svg>
+          <span>Episodes</span>
+          <span class="nav-pill-badge" id="episode-count-badge">02</span>
+        </button>
+
+        <button type="button" class="top-btn" id="toggle-map-btn" title="Toggle companion map (M)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21 3 6" />
+            <line x1="9" y1="3" x2="9" y2="18" />
+            <line x1="15" y1="6" x2="15" y2="21" />
+          </svg>
+          <span id="toggle-map-label">Map</span>
+        </button>
+
+        <button type="button" class="top-btn" data-theme-toggle aria-pressed="false"></button>
+      </div>
+    </div>
+
+    <div class="progress-track" aria-hidden="true">
+      <div class="progress-fill" id="reading-progress-fill"></div>
+    </div>
+  </header>
+
+  <!-- Slide-Over Episode Shelf -->
+  <div class="shelf-backdrop" id="shelf-backdrop"></div>
+  <aside class="episode-shelf" id="episode-shelf" aria-label="All Munich episodes">
+    <div class="shelf-head">
+      <div>
+        <h2 class="shelf-title">Munich Episodes</h2>
+        <p class="shelf-sub">One neighborhood, walk, or ritual at a time</p>
+      </div>
+      <button type="button" class="icon-close-btn" id="close-shelf-btn" aria-label="Close episodes list">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M18 6L6 18M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <nav class="shelf-list" id="episode-shelf-list">
+      <!-- Populated dynamically from data/episodes.js -->
+    </nav>
+
+    <div class="shelf-foot">
+      <span>48.1351° N · 11.5820° E</span>
+      <span>Keys: [ ] story · M map</span>
+    </div>
+  </aside>
+
+  <!-- Main Storytelling Stage + Companion Map -->
+  <div class="journal-shell" id="journal-shell">
+    <main class="story-article" id="story-article">
+      <!-- Rendered dynamically per episode -->
+    </main>
+
+    <aside class="story-map-col" id="story-map-col" aria-label="Episode map">
+      <div class="story-map-card">
+        <div class="map-card-head">
+          <div>
+            <span class="map-card-title">Along This Story</span>
+            <span class="map-card-count" id="map-spot-count">0 places</span>
+          </div>
+          <div class="map-card-actions">
+            <button type="button" class="mini-btn" id="reset-map-btn">Fit All</button>
+            <button type="button" class="mini-btn" id="hide-map-btn">Hide</button>
+          </div>
+        </div>
+
+        <div id="munich-map" class="story-map-canvas"></div>
+
+        <div class="map-chips" id="map-chips">
+          <!-- Quick jump chips for the active episode -->
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Leaflet + MapLibre GL JS (OpenFreeMap Vector Tiles) -->
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""
+  ></script>
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.0.20/leaflet-maplibre-gl.js"></script>
+
+  <!-- Episodes Data & Shared Helpers -->
+  <script src="data/episodes.js"></script>
+  <script src="gmaps.js"></script>
+  <script src="favorites.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

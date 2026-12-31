@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MÜNCHEN — City Map &amp; Saved Places</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232B6A6C'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='18' font-weight='600' fill='%23FAF6F0'%3EM%3C/text%3E%3C/svg%3E"
+  />
+  <meta
+    name="description"
+    content="Interactive Munich City Map featuring every spot, walking route, and neighborhood from MÜNCHEN episodes, plus your own saved places and custom pins."
+  />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Leaflet & MapLibre GL -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""
+  />
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css"
+  />
+
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="atlas-page">
+  <!-- Shared Top Navigation Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <a href="index.html" class="brand-link">
+          <span class="brand-wordmark">MÜNCHEN</span>
+          <span class="brand-tagline">City Map</span>
+        </a>
+
+        <nav class="nav-pills" aria-label="Primary views">
+          <a href="index.html" class="nav-pill">Stories</a>
+          <a href="map.html" class="nav-pill active" aria-current="page">
+            <span>City Map</span>
+            <span class="nav-pill-badge" data-fav-count-badge hidden></span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="topbar-right">
+        <button type="button" class="top-btn" id="toggle-drawer-btn" title="Toggle places list (B)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+            <path d="M4 6h16M4 12h16M4 18h10" />
+          </svg>
+          <span id="toggle-drawer-label">Hide List</span>
+        </button>
+
+        <button type="button" class="top-btn" data-theme-toggle aria-pressed="false"></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="shelf-backdrop" id="atlas-backdrop"></div>
+
+  <div class="atlas-body-shell" id="atlas-shell">
+    <!-- Left Places & Filters Panel -->
+    <aside class="atlas-panel" id="atlas-panel" aria-label="Munich places and filters">
+      <div class="atlas-controls">
+        <div class="scope-tabs" role="tablist" aria-label="Filter by saved status">
+          <button type="button" class="scope-tab active" data-scope="all">
+            <span>All</span>
+            <span class="scope-count" id="count-all">0</span>
+          </button>
+          <button type="button" class="scope-tab" data-scope="favorites">
+            <span>Saved</span>
+            <span class="scope-count" id="count-favorites">0</span>
+          </button>
+          <button type="button" class="scope-tab" data-scope="bookmarks">
+            <span>My Pins</span>
+            <span class="scope-count" id="count-bookmarks">0</span>
+          </button>
+        </div>
+
+        <div class="atlas-search-wrap">
+          <svg class="atlas-search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="11" cy="11" r="7.5" />
+            <path d="M20 20l-3.8-3.8" />
+          </svg>
+          <input
+            type="search"
+            id="atlas-search"
+            class="atlas-search-input"
+            placeholder="Search place, Viertel, or vibe..."
+            autocomplete="off"
+          />
+        </div>
+
+        <select id="atlas-episode-select" class="atlas-select" aria-label="Filter by episode">
+          <option value="">All episodes &amp; custom pins</option>
+        </select>
+
+        <div class="type-pills" role="group" aria-label="Filter by map type">
+          <button type="button" class="type-pill active" data-type="">All</button>
+          <button type="button" class="type-pill" data-type="building">Spots</button>
+          <button type="button" class="type-pill" data-type="route">Routes</button>
+          <button type="button" class="type-pill" data-type="area">Areas</button>
+        </div>
+      </div>
+
+      <div class="atlas-list" id="atlas-list" role="list">
+        <!-- Populated dynamically -->
+      </div>
+    </aside>
+
+    <!-- Full-Screen Map Stage -->
+    <main class="atlas-stage" aria-label="Interactive Munich City Map">
+      <div class="atlas-floating-bar">
+        <div class="atlas-bar-group">
+          <div class="atlas-pill-status">
+            <span class="place-dot"></span>
+            <span id="atlas-visible-summary">Loading Munich spots...</span>
+          </div>
+        </div>
+
+        <div class="atlas-bar-group">
+          <button type="button" class="top-btn accent" id="add-pin-btn" title="Drop a personal pin on the Munich map">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round">
+              <line x1="12" y1="5" x2="12" y2="19" />
+              <line x1="5" y1="12" x2="19" y2="12" />
+            </svg>
+            <span>Add Pin</span>
+          </button>
+          <button type="button" class="top-btn" id="fit-visible-btn" title="Fit map to visible places">
+            <span>Fit All</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="drop-banner" id="drop-banner" hidden>
+        <span>Click anywhere on the map to place your pin</span>
+        <button type="button" id="cancel-drop-btn">Cancel</button>
+      </div>
+
+      <form class="pin-modal" id="pin-form" hidden>
+        <div class="pin-modal-head">
+          <span class="pin-modal-title">New Munich Pin</span>
+          <span class="pin-coords" id="pin-coords-label">48.1351, 11.5820</span>
+        </div>
+
+        <label class="pin-field">
+          <span>Name *</span>
+          <input type="text" id="pin-name" required placeholder="e.g. Favorite Isar Bench or Bakery" />
+        </label>
+
+        <div class="pin-row">
+          <label class="pin-field">
+            <span>Tag</span>
+            <input type="text" id="pin-tag" placeholder="Cafe · Sunny" />
+          </label>
+          <label class="pin-field">
+            <span>Viertel</span>
+            <input type="text" id="pin-viertel" placeholder="Haidhausen" />
+          </label>
+        </div>
+
+        <label class="pin-field">
+          <span>Address</span>
+          <input type="text" id="pin-address" placeholder="Street &amp; number (optional)" />
+        </label>
+
+        <label class="pin-field">
+          <span>Website</span>
+          <input type="url" id="pin-website" placeholder="https://... (optional)" />
+        </label>
+
+        <label class="pin-field">
+          <span>Note</span>
+          <textarea id="pin-note" rows="2" placeholder="Why save this spot?"></textarea>
+        </label>
+
+        <label class="pin-check">
+          <input type="checkbox" id="pin-favorite" checked />
+          <span>Save to my favorites right away</span>
+        </label>
+
+        <input type="hidden" id="pin-lat" />
+        <input type="hidden" id="pin-lng" />
+
+        <div class="pin-actions">
+          <button type="button" class="mini-btn" id="pin-cancel-btn">Cancel</button>
+          <button type="submit" class="top-btn accent">Save Pin</button>
+        </div>
+      </form>
+
+      <div id="atlas-map" class="atlas-map-canvas"></div>
+    </main>
+  </div>
+
+  <!-- Leaflet + MapLibre GL JS -->
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""
+  ></script>
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.0.20/leaflet-maplibre-gl.js"></script>
+
+  <script src="data/episodes.js"></script>
+  <script src="gmaps.js"></script>
+  <script src="favorites.js"></script>
+  <script src="map.js"></script>
+</body>
+</html>
