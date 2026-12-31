@@ -1946,6 +1946,95 @@ body.scroll-locked {
   }
 }
 
+/* Prevent SVG icons from ever squishing inside tight mobile buttons */
+.top-btn svg,
+.mobile-nav-item svg,
+.fav-btn svg,
+.ext-link-pill svg,
+.icon-close-btn svg {
+  flex-shrink: 0;
+}
+
+/* Compact phone refinements (iPhone SE / iPhone mini: 320px to 400px) */
+@media (max-width: 400px) {
+  .topbar-inner {
+    padding: 0 10px;
+    gap: 6px;
+  }
+
+  .brand-wordmark {
+    font-size: 1.1rem;
+  }
+
+  .topbar-right {
+    gap: 6px;
+  }
+
+  .top-btn {
+    height: 34px;
+    padding: 0 9px;
+    font-size: 0.76rem;
+    gap: 5px;
+  }
+
+  .auth-icon-btn,
+  [data-theme-toggle] {
+    width: 34px;
+    height: 34px;
+    padding: 0;
+  }
+
+  .mobile-nav-item {
+    font-size: 0.68rem;
+    padding: 5px 2px;
+  }
+
+  .atlas-floating-bar {
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    gap: 6px;
+  }
+
+  .atlas-bar-group {
+    gap: 6px;
+  }
+
+  .atlas-pill-status {
+    height: 34px;
+    padding: 0 9px;
+    font-size: 0.72rem;
+    max-width: 40vw;
+  }
+
+  .atlas-floating-bar .top-btn {
+    height: 34px;
+    padding: 0 9px;
+    font-size: 0.73rem;
+    gap: 4px;
+  }
+
+  .scope-tab {
+    font-size: 0.73rem;
+    padding: 6px 4px;
+    gap: 4px;
+    white-space: nowrap;
+  }
+
+  .journal-shell {
+    padding: 16px 12px calc(var(--mobile-nav-h) + 28px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .place-card {
+    padding: 12px;
+  }
+
+  .ext-link-pill {
+    font-size: 0.73rem;
+    padding: 4px 8px;
+  }
+}
+
 /* ==========================================================================
    AUTH MODAL, ACCOUNT PILL & SYNC TOAST
    ========================================================================== */
