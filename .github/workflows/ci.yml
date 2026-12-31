@@ -1,0 +1,95 @@
+name: CI & Vercel Deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  validate:
+    name: Validate JS & Episode Data
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check JavaScript syntax
+        run: |
+          for f in app.js favorites.js gmaps.js map.js theme.js data/episodes.js; do
+            node --check "$f"
+          done
+
+      - name: Validate episode data and assets
+        run: |
+          node -e '
+            const fs = require("fs");
+            global.window = {};
+            require("./data/episodes.js");
+            const episodes = window.MUNICH_EPISODES || [];
+            if (!episodes.length) throw new Error("No episodes found in data/episodes.js");
+
+            const seenIds = new Set();
+            const errors = [];
+
+            for (const ep of episodes) {
+              if (ep.hero && ep.hero.image && !fs.existsSync(ep.hero.image)) {
+                errors.push(`Missing hero image: ${ep.hero.image} (${ep.id})`);
+              }
+              const epIds = new Set();
+              for (const h of (ep.map && ep.map.highlights) || []) {
+                if (seenIds.has(h.id)) errors.push(`Duplicate highlight id: ${h.id}`);
+                seenIds.add(h.id);
+                epIds.add(h.id);
+                if (!h.viertel) errors.push(`Missing viertel on highlight: ${h.id}`);
+              }
+              for (const sec of ep.sections || []) {
+                if (sec.image && !fs.existsSync(sec.image)) {
+                  errors.push(`Missing section image: ${sec.image} (${ep.id})`);
+                }
+                for (const pid of sec.placeIds || []) {
+                  if (!epIds.has(pid)) errors.push(`Unknown placeId "${pid}" in ${ep.id}`);
+                }
+              }
+              const raw = JSON.stringify(ep);
+              if (raw.includes("—") || raw.includes("–")) {
+                errors.push(`Em dash or en dash found in episode ${ep.id}`);
+              }
+            }
+
+            if (errors.length) {
+              console.error(errors.join("\n"));
+              process.exit(1);
+            }
+            console.log(`Validated ${episodes.length} episodes and ${seenIds.size} places.`);
+          '
+
+  deploy-vercel:
+    name: Deploy to Vercel (Production)
+    needs: validate
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    env:
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Deploy via Vercel CLI when VERCEL_TOKEN is configured
+        run: |
+          if [ -z "$VERCEL_TOKEN" ]; then
+            echo "VERCEL_TOKEN not set — relying on Vercel's connected GitHub integration for automatic deployment on main."
+            exit 0
+          fi
+          npm install -g vercel@41
+          vercel pull --yes --environment=production
+          vercel build --prod
+          vercel deploy --prebuilt --prod --yes
