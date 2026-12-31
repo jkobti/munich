@@ -2004,7 +2004,14 @@ body.scroll-locked {
     height: 34px;
     padding: 0 9px;
     font-size: 0.72rem;
-    max-width: 40vw;
+    max-width: 44vw;
+    min-width: 0;
+  }
+
+  #atlas-visible-summary {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .atlas-floating-bar .top-btn {
@@ -2032,6 +2039,18 @@ body.scroll-locked {
   .ext-link-pill {
     font-size: 0.73rem;
     padding: 4px 8px;
+  }
+}
+
+/* Ultra-narrow phones (320px iPhone SE): keep Episodes button as icon + count badge */
+@media (max-width: 350px) {
+  #open-shelf-btn > span:not(.nav-pill-badge) {
+    display: none;
+  }
+
+  #open-shelf-btn {
+    padding: 0 8px;
+    gap: 4px;
   }
 }
 
