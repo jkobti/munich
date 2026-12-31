@@ -47,7 +47,7 @@ This guide is the standing brief for writing new episodes for **MÜNCHEN**, a fr
   - `summary`: 3 quick-glance facts (for example: *Walk Time*, *Best Window*, *Vibe* or *Budget*).
   - `storyNote` (optional): A warm pull-quote or local rule of thumb that captures the heart of the episode.
   - `sections`: 3 to 4 narrative chapters, each with 2 to 3 paragraphs, an optional `tip` (`warn: true` for closures, cash-only quirks, or seasonal gotchas), and `placeIds` linking directly to the map.
-  - `phrases`: 3 to 4 natural local German or Bavarian expressions tied to the episode's setting.
+  - `phrases`: 3 to 4 **colloquial German or Munich/Bavarian expressions** that an intermediate speaker or foreigner would not easily learn from textbooks or apps. Focus on real street-level phrasing, idioms, and Bavarian-colored Munich slang (*die Boazn, a Absackerl, tote Hose, passt scho, Schau ma mal, zamhocken, am Start sein, sich die Zähne ausbeißen, verpeilt*), with a concise breakdown of the slang or idiom in English.
 
 ## Map Primitives (`map.highlights`)
 
@@ -66,20 +66,20 @@ Append a new object to `window.MUNICH_EPISODES`:
   id: "03-your-slug",
   number: "03",
   date: "02 JAN 2027",
-  aspect: "Markets & Rituals",
+  aspect: "Nightlife & Alternative Life",
   viertel: "Haidhausen · Au",
   title: "Short, Warm Story Title",
   accentColor: "#B85D3B",
-  lead: "Two to three inviting sentences introducing the walk, neighborhood, or everyday ritual.",
+  lead: "Two to three inviting sentences introducing the community, activity, or scene.",
   summary: [
-    { label: "Best Time", value: "Saturday morning" },
-    { label: "Pace", value: "2.5 hours, easy walk" },
+    { label: "Best Time", value: "Thursday evening" },
+    { label: "Pace", value: "2.5 hours, easy hop" },
     { label: "Budget", value: "€10 to €20" }
   ],
   hero: {
-    image: "assets/images/03-hero.png", // optional: warm editorial illustration or photo
+    image: "assets/images/03-hero.jpg", // optional: warm editorial illustration or photo
     caption: "Short caption grounding the scene.",
-    credit: "MORNING · HAIDHAUSEN"
+    credit: "EVENING · HAIDHAUSEN"
   },
   storyNote: {
     label: "Field Note",
@@ -100,9 +100,9 @@ Append a new object to `window.MUNICH_EPISODES`:
       placeIds: ["place-slug-1", "place-slug-2"]
     }
   ],
-  phrasesTitle: "Heard Along the Way",
+  phrasesTitle: "Munich Slang & Street German",
   phrases: [
-    { de: "Grüß Gott!", en: "Warm everyday Munich greeting when entering a shop or cafe." }
+    { de: "Gemma noch auf a Absackerl in die Boazn ums Eck?", en: "Shall we go for a nightcap at the dive bar around the corner? (Gemma = Gehen wir; Absackerl = nightcap; Boazn = Munich dive bar)" }
   ],
   map: {
     center: [48.1351, 11.5820],

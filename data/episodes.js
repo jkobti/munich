@@ -65,12 +65,12 @@ window.MUNICH_EPISODES = [
         placeIds: ["blitz-music-club"]
       }
     ],
-    phrasesTitle: "Useful After Dark",
+    phrasesTitle: "Munich Slang After Dark",
     phrases: [
-      { de: "Wer legt heute Nacht auf?", en: "Who is DJing tonight?" },
-      { de: "Ist noch Platz draußen an den Feuertonnen?", en: "Is there still room outside by the fire barrels?" },
-      { de: "Kann ich mit Karte zahlen oder nur bar?", en: "Can I pay by card or cash only?" },
-      { de: "Wir sehen uns später auf der Tanzfläche!", en: "See you later on the dancefloor!" }
+      { de: "Gemma noch auf a Absackerl in die Boazn ums Eck?", en: "Shall we go for a nightcap at the dive bar around the corner? (Gemma = Gehen wir; Absackerl = nightcap; Boazn = gritty Munich dive bar)" },
+      { de: "Um zwei war da noch tote Hose, aber danach ging es richtig ab.", en: "At two it was completely dead in there, and then it really kicked off (tote Hose = totally empty; abgehen = pop off)." },
+      { de: "Mach dir keinen Kopf wegen der Tür, Hauptsache du tauchst nicht völlig verpeilt auf.", en: "Don't stress about the door, just don't show up totally spaced out (sich keinen Kopf machen = don't sweat it; verpeilt = out of it)." },
+      { de: "Ich bin langsam durch für heute, ich hau ab.", en: "I'm pretty much wiped out for tonight, I'm taking off (durch sein = cooked/done; abhauen = head out casually)." }
     ],
     map: {
       center: [48.1245, 11.5640],
@@ -223,12 +223,12 @@ window.MUNICH_EPISODES = [
         placeIds: ["giesinger-braeu-werk1", "lost-weekend"]
       }
     ],
-    phrasesTitle: "Easy Icebreakers in Munich",
+    phrasesTitle: "Colloquial Munich & Street German",
     phrases: [
-      { de: "Hast du einen Tipp für den Zug hier?", en: "Do you have a tip for this move here? (Bouldering icebreaker)" },
-      { de: "Woran arbeitest du gerade?", en: "What are you working on right now? (At an open workshop)" },
-      { de: "Ist hier am Tresen noch ein Plätzchen frei?", en: "Is there still a little spot free here at the counter?" },
-      { de: "Ich bin noch ziemlich neu in München, kommst du oft her?", en: "I am still pretty new in Munich, do you come here often?" }
+      { de: "An dem Zug beiß ich mir grad die Zähne aus, hast du da irgendeinen Kniff?", en: "I'm banging my head against this move right now, do you have any trick for it? (sich die Zähne ausbeißen = struggle hard; Kniff = clever knack)" },
+      { de: "Rutschts ruhig a Stück zam, wir hocken uns kurz mit dazu, passt scho.", en: "Go ahead and scoot together a bit, we'll squeeze in for a minute, all good (rutschts zam = Bavarian plural for rutscht zusammen; passt scho = Munich's universal 'all good')." },
+      { de: "Ich bastle da schon ewig dran rum, irgendwann platzt der Knoten schon.", en: "I've been tinkering away at this forever, eventually it'll click (dran rumbasteln = tinker with; der Knoten platzt = breakthrough moment)." },
+      { de: "Schau ma mal, ob ich nächsten Donnerstag wieder am Start bin, Bock hätt ich auf jeden Fall.", en: "Let's see if I'm around again next Thursday, I'd definitely be down (Schau ma mal = Bavarian 'we'll see'; am Start sein = be there; Bock haben = be keen)." }
     ],
     map: {
       center: [48.1285, 11.5920],
