@@ -1688,6 +1688,7 @@ body.scroll-locked {
     color: var(--ink-muted);
     font-size: 0.72rem;
     font-weight: 600;
+    white-space: nowrap;
     transition: color 0.18s ease, background-color 0.18s ease;
   }
 

@@ -350,8 +350,8 @@
             `
             : `
               <a href="map.html" class="footer-nav-card next">
-                <span class="footer-nav-dir">Explore All Spots →</span>
-                <span class="footer-nav-title">Open Munich City Map</span>
+                <span class="footer-nav-dir">Explore All Episodes →</span>
+                <span class="footer-nav-title">Browse All Places Map</span>
               </a>
             `
         }
@@ -693,7 +693,7 @@
   function setDesktopMapHidden(hidden) {
     state.mapHiddenDesktop = hidden;
     els.shell.classList.toggle("map-hidden", hidden);
-    els.toggleMapLabel.textContent = hidden ? "Show Map" : "Map";
+    els.toggleMapLabel.textContent = hidden ? "Show Episode Map" : "Episode Map";
     if (!hidden && map) {
       setTimeout(() => map.invalidateSize(), 280);
     }
@@ -702,7 +702,7 @@
   function setMobileMapOpen(open) {
     state.mobileMapOpen = open;
     els.mapCol.classList.toggle("mobile-open", open);
-    els.toggleMapLabel.textContent = open ? "Story" : "Map";
+    els.toggleMapLabel.textContent = open ? "Story" : "Episode Map";
     if (els.mobileStoryTab) els.mobileStoryTab.classList.toggle("active", !open);
     if (els.mobileMapTab) els.mobileMapTab.classList.toggle("active", open);
     syncScrollLock();
