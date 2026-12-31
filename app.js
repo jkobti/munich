@@ -34,7 +34,9 @@
     toggleMapBtn: document.getElementById("toggle-map-btn"),
     toggleMapLabel: document.getElementById("toggle-map-label"),
     resetMapBtn: document.getElementById("reset-map-btn"),
-    hideMapBtn: document.getElementById("hide-map-btn")
+    hideMapBtn: document.getElementById("hide-map-btn"),
+    mobileStoryTab: document.getElementById("mobile-story-tab"),
+    mobileMapTab: document.getElementById("mobile-map-tab")
   };
 
   let map = null;
@@ -63,6 +65,13 @@
     return window.innerWidth <= 1060;
   }
 
+  function syncScrollLock() {
+    document.body.classList.toggle(
+      "scroll-locked",
+      Boolean(state.shelfOpen || state.mobileMapOpen)
+    );
+  }
+
   function syncHash() {
     const ep = currentEpisode();
     if (ep && window.history && window.history.replaceState) {
@@ -85,6 +94,7 @@
     els.shelf.classList.toggle("open", open);
     els.shelfBackdrop.classList.toggle("open", open);
     els.openShelfBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    syncScrollLock();
   }
 
   function renderShelf() {
@@ -693,6 +703,9 @@
     state.mobileMapOpen = open;
     els.mapCol.classList.toggle("mobile-open", open);
     els.toggleMapLabel.textContent = open ? "Story" : "Map";
+    if (els.mobileStoryTab) els.mobileStoryTab.classList.toggle("active", !open);
+    if (els.mobileMapTab) els.mobileMapTab.classList.toggle("active", open);
+    syncScrollLock();
     if (open && map) {
       setTimeout(() => {
         map.invalidateSize();
@@ -707,6 +720,20 @@
   els.openShelfBtn.addEventListener("click", () => setShelfOpen(!state.shelfOpen));
   els.closeShelfBtn.addEventListener("click", () => setShelfOpen(false));
   els.shelfBackdrop.addEventListener("click", () => setShelfOpen(false));
+
+  if (els.mobileStoryTab) {
+    els.mobileStoryTab.addEventListener("click", () => {
+      setShelfOpen(false);
+      setMobileMapOpen(false);
+    });
+  }
+
+  if (els.mobileMapTab) {
+    els.mobileMapTab.addEventListener("click", () => {
+      setShelfOpen(false);
+      setMobileMapOpen(!state.mobileMapOpen);
+    });
+  }
 
   els.toggleMapBtn.addEventListener("click", () => {
     if (isMobileLayout()) {

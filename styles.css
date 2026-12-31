@@ -31,6 +31,7 @@
   --radius-md: 16px;
   --radius-lg: 22px;
   --topbar-h: 64px;
+  --mobile-nav-h: 64px;
 }
 
 html[data-color-mode="dark"] {
@@ -1197,6 +1198,7 @@ button {
 
 .atlas-page {
   height: 100vh;
+  height: 100dvh;
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -1412,6 +1414,8 @@ button {
   position: relative;
   min-width: 0;
   height: 100%;
+  z-index: 1;
+  isolation: isolate;
 }
 
 .atlas-map-canvas {
@@ -1565,22 +1569,41 @@ button {
 }
 
 /* ==========================================================================
-   RESPONSIVE BREAKPOINTS
+   MOBILE BOTTOM NAVIGATION BAR (Shown on screens <= 820px)
+   ========================================================================== */
+
+body.scroll-locked {
+  overflow: hidden;
+}
+
+.mobile-bottom-nav {
+  display: none;
+}
+
+.atlas-sheet-head {
+  display: none;
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS (Tablet <= 1060px, Mobile <= 820px, Small <= 520px)
    ========================================================================== */
 
 @media (max-width: 1060px) {
   .journal-shell {
     grid-template-columns: minmax(0, 1fr);
-    padding: 24px 18px 64px;
+    padding: 24px 20px 72px;
     gap: 28px;
   }
 
   .story-map-col {
     position: fixed;
-    inset: var(--topbar-h) 0 0 0;
+    top: var(--topbar-h);
+    left: 0;
+    right: 0;
+    bottom: 0;
     z-index: 550;
     padding: 14px;
-    background: color-mix(in srgb, var(--bg) 95%, transparent);
+    background: color-mix(in srgb, var(--bg) 96%, transparent);
     backdrop-filter: blur(8px);
     display: none;
   }
@@ -1597,42 +1620,328 @@ button {
 }
 
 @media (max-width: 820px) {
-  .brand-tagline {
+  :root {
+    --topbar-h: 58px;
+  }
+
+  /* Clean, uncluttered mobile top bar: brand on left, compact actions on right */
+  .brand-tagline,
+  .topbar .nav-pills,
+  #toggle-map-btn,
+  #toggle-drawer-btn {
     display: none;
   }
 
   .topbar-inner {
-    padding: 0 14px;
+    padding: 0 16px;
+    gap: 10px;
   }
 
-  .story-facts,
-  .phrases-grid,
-  .story-footer-nav {
-    grid-template-columns: 1fr;
+  .brand-wordmark {
+    font-size: 1.24rem;
+  }
+
+  .topbar-right {
+    gap: 8px;
+  }
+
+  .top-btn {
+    height: 36px;
+    padding: 0 12px;
+    font-size: 0.82rem;
+  }
+
+  /* Mobile frosted bottom navigation bar */
+  .mobile-bottom-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 900;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    align-items: center;
+    height: calc(var(--mobile-nav-h) + env(safe-area-inset-bottom, 0px));
+    padding: 6px 10px calc(6px + env(safe-area-inset-bottom, 0px));
+    background: color-mix(in srgb, var(--bg-elevated) 94%, transparent);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-top: 1px solid var(--border);
+    box-shadow: 0 -6px 24px rgba(36, 31, 28, 0.06);
+  }
+
+  #atlas-backdrop {
+    z-index: 780;
+  }
+
+  .mobile-nav-item {
+    position: relative;
+    border: none;
+    background: transparent;
+    border-radius: 12px;
+    padding: 6px 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    color: var(--ink-muted);
+    font-size: 0.72rem;
+    font-weight: 600;
+    transition: color 0.18s ease, background-color 0.18s ease;
+  }
+
+  .mobile-nav-item.active {
+    color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  .mobile-nav-badge {
+    position: absolute;
+    top: 3px;
+    right: calc(50% - 22px);
+    min-width: 17px;
+    height: 17px;
+    padding: 0 4px;
+    border-radius: 999px;
+    background: var(--saved-color);
+    color: #fffdf9;
+    font-size: 0.66rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Stories page mobile spacing & reading ergonomics */
+  .journal-shell {
+    padding: 20px 16px calc(var(--mobile-nav-h) + 32px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .story-header {
+    margin-bottom: 20px;
+  }
+
+  .story-title {
+    font-size: clamp(1.9rem, 7.6vw, 2.4rem);
+  }
+
+  .story-lead {
+    font-size: 1.02rem;
+    line-height: 1.68;
+  }
+
+  /* Compact horizontal-scroll facts strip so the illustration stays visible near the top */
+  .story-facts {
+    margin-top: 18px;
+    display: flex;
+    overflow-x: auto;
+    gap: 10px;
+    padding-bottom: 4px;
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .story-facts::-webkit-scrollbar {
+    display: none;
+  }
+
+  .fact-tile {
+    flex: 0 0 auto;
+    min-width: 158px;
+    max-width: 220px;
+    padding: 11px 13px;
+    scroll-snap-align: start;
+  }
+
+  .story-hero {
+    margin: 20px 0 24px;
+  }
+
+  .story-hero-frame {
+    border-radius: var(--radius-md);
   }
 
   .story-hero-caption {
     flex-direction: column;
     gap: 4px;
+    font-size: 0.8rem;
+  }
+
+  .story-note-box {
+    padding: 16px 18px;
+    margin-bottom: 28px;
+  }
+
+  .story-note-text {
+    font-size: 1.06rem;
+  }
+
+  .story-chapter {
+    margin-bottom: 34px;
+  }
+
+  .chapter-body p {
+    font-size: 0.98rem;
+    line-height: 1.74;
+  }
+
+  .phrases-block {
+    padding: 20px 16px;
+    margin-top: 36px;
+  }
+
+  .phrases-grid,
+  .story-footer-nav {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-nav-card.next {
+    text-align: left;
+  }
+
+  /* Edge-to-edge Story Map sheet above the bottom nav */
+  .story-map-col {
+    bottom: calc(var(--mobile-nav-h) + env(safe-area-inset-bottom, 0px));
+    padding: 0;
+  }
+
+  .story-map-card {
+    border-radius: 0;
+    border: none;
+    box-shadow: none;
+  }
+
+  .map-chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    max-height: none;
+    padding: 10px 12px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .map-chips::-webkit-scrollbar {
+    display: none;
+  }
+
+  .map-chip {
+    flex: 0 0 auto;
+  }
+
+  /* Full-screen City Map (`map.html`) mobile layout */
+  .atlas-page {
+    padding-bottom: calc(var(--mobile-nav-h) + env(safe-area-inset-bottom, 0px));
   }
 
   .atlas-body-shell {
     grid-template-columns: minmax(0, 1fr);
   }
 
+  .atlas-floating-bar {
+    top: 12px;
+    left: 12px;
+    right: 12px;
+    gap: 8px;
+  }
+
+  .atlas-pill-status {
+    max-width: 46vw;
+    padding: 0 11px;
+    font-size: 0.76rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .atlas-floating-bar .top-btn {
+    height: 36px;
+    padding: 0 11px;
+    font-size: 0.78rem;
+  }
+
+  /* Bottom-sheet Places & Filters drawer on mobile */
   .atlas-panel {
     position: fixed;
-    top: var(--topbar-h);
     left: 0;
-    bottom: 0;
-    width: min(350px, 90vw);
-    transform: translateX(-100%);
-    box-shadow: var(--shadow-lg);
+    right: 0;
+    top: auto;
+    bottom: calc(var(--mobile-nav-h) + env(safe-area-inset-bottom, 0px));
+    width: 100%;
+    height: min(74dvh, calc(100dvh - var(--topbar-h) - var(--mobile-nav-h) - 16px));
+    border-right: none;
+    border-top: 1px solid var(--border-strong);
+    border-radius: 22px 22px 0 0;
+    transform: translateY(105%);
+    opacity: 1;
+    pointer-events: none;
+    box-shadow: 0 -14px 40px rgba(24, 20, 17, 0.22);
+    z-index: 860;
   }
 
   .atlas-panel.mobile-open {
-    transform: translateX(0);
-    opacity: 1;
+    transform: translateY(0);
     pointer-events: auto;
   }
+
+  .atlas-sheet-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px 6px;
+  }
+
+  .atlas-sheet-title {
+    font-family: var(--font-display);
+    font-size: 1.08rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  /* Scrollable bottom sheet for creating a new custom pin on mobile */
+  .pin-modal {
+    position: fixed;
+    top: auto;
+    left: 10px;
+    right: 10px;
+    bottom: calc(var(--mobile-nav-h) + 10px + env(safe-area-inset-bottom, 0px));
+    width: auto;
+    max-height: calc(100dvh - var(--topbar-h) - var(--mobile-nav-h) - 24px);
+    overflow-y: auto;
+    z-index: 920;
+  }
+
+  .drop-banner {
+    top: 58px;
+    width: calc(100% - 24px);
+    justify-content: space-between;
+    font-size: 0.8rem;
+    padding: 9px 14px;
+  }
 }
+
+@media (max-width: 520px) {
+  /* Compact icon-only theme button on narrow phones */
+  [data-theme-toggle] span {
+    display: none;
+  }
+
+  [data-theme-toggle] {
+    width: 36px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .place-card {
+    padding: 14px;
+    gap: 10px;
+  }
+
+  .place-card-side {
+    gap: 6px;
+  }
+
+  .pin-row {
+    grid-template-columns: 1fr;
+  }
+}
+

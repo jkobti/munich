@@ -841,10 +841,16 @@
     if (map) setTimeout(() => map.invalidateSize(), 280);
   }
 
+  const closeSheetBtn = document.getElementById("close-sheet-btn");
+  const mobileListTab = document.getElementById("mobile-list-tab");
+  const mobileMapTab = document.getElementById("mobile-atlas-map-tab");
+
   function setMobileDrawer(open) {
     state.mobileDrawerOpen = open;
     els.panel.classList.toggle("mobile-open", open);
     els.backdrop.classList.toggle("open", open);
+    if (mobileListTab) mobileListTab.classList.toggle("active", open);
+    if (mobileMapTab) mobileMapTab.classList.toggle("active", !open);
   }
 
   els.toggleDrawerBtn.addEventListener("click", () => {
@@ -854,6 +860,18 @@
       setDesktopDrawerCollapsed(!state.drawerCollapsedDesktop);
     }
   });
+
+  if (closeSheetBtn) {
+    closeSheetBtn.addEventListener("click", () => setMobileDrawer(false));
+  }
+  if (mobileListTab) {
+    mobileListTab.addEventListener("click", () =>
+      setMobileDrawer(!state.mobileDrawerOpen)
+    );
+  }
+  if (mobileMapTab) {
+    mobileMapTab.addEventListener("click", () => setMobileDrawer(false));
+  }
 
   els.backdrop.addEventListener("click", () => setMobileDrawer(false));
 
