@@ -6,13 +6,13 @@
  * and counters stay in sync across pages and browser tabs.
  */
 (() => {
-  const STORAGE_KEY = "muenchen_saved_places_v1";
+  const STORAGE_KEY = "muenchen_saved_places_v2";
 
   const DEFAULT_SAVED = [
-    "reichenbachbruecke-kiosk",
-    "flaucher-pebbles",
-    "cafe-jasmin",
-    "arena-filmtheater"
+    "bahnwaerter-thiel",
+    "alte-utting",
+    "hei-muenchen",
+    "lost-weekend"
   ];
 
   const savedSet = new Set();

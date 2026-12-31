@@ -1,326 +1,322 @@
 /**
  * MÜNCHEN Journal Episodes (`data/episodes.js`)
  *
- * Append-only list of episodes exploring everyday life in Munich.
- * See `EPISODE_GUIDE.md` before adding a new episode.
+ * Append-only list of episodes exploring Munich's communities, activities,
+ * nightlife, and alternative life. See `EPISODE_GUIDE.md` before adding new ones.
  */
 window.MUNICH_EPISODES = [
   {
-    id: "01-morning-along-the-isar",
+    id: "01-containers-and-after-midnight",
     number: "01",
     date: "30 DEC 2026",
-    aspect: "Water & Green Spaces",
-    viertel: "Glockenbach · Isarvorstadt · Untergiesing",
-    title: "Morning Along the Isar",
-    accentColor: "#2B6A6C",
-    lead: "Every city has a spine that explains how people actually live there. In Munich, it is not a grand avenue or a shopping street: it is the pale green ribbon of the Isar, where joggers, cyclists, dog walkers, and late-night conversation linger along white river pebbles.",
+    aspect: "Nightlife & Alternative Life",
+    viertel: "Schlachthofviertel · Sendling · Isarvorstadt",
+    title: "Containers, Concrete & After Midnight",
+    accentColor: "#C86D3B",
+    lead: "People who only pass through Marienplatz assume Munich is all polished sandstone and early bedtimes. Walk ten minutes south to the old slaughterhouse tracks after dusk, and the city flips completely: graffiti-covered shipping containers, a ship perched on a railway bridge, sweaty indie clubs, and dancefloors that do not peak until 3 a.m.",
     summary: [
-      { label: "Best Time", value: "08:00 to 10:30, any season" },
-      { label: "Walk", value: "3.8 km, flat riverside gravel" },
-      { label: "Budget", value: "€4 to €12 for coffee & Brezn" }
+      { label: "Best Window", value: "Thursday to Saturday, 19:00 to late" },
+      { label: "Route", value: "2.4 km night hop across 3 zones" },
+      { label: "Budget", value: "€15 to €35 for drinks & club entry" }
     ],
     hero: {
-      image: "assets/images/01-isar-morning.jpg",
-      caption: "Early sunlight over the gravel path and white pebble banks looking toward Reichenbachbrücke.",
-      credit: "MORNING · ISARVORSTADT"
+      image: "assets/images/01-schlachthof-night.jpg",
+      caption: "String lights over stacked shipping containers and painted train cars in Munich's Schlachthofviertel at dusk.",
+      credit: "DUSK · SCHLACHTHOFVIERTEL"
     },
     storyNote: {
-      label: "Field Note",
-      text: "You do not need a plan to enjoy the Isar. Pick any bridge, step down onto the gravel, and walk south until the city noise fades into water over stone."
+      label: "Nightlife Rule of Thumb",
+      text: "Munich's alternative scene rarely announces itself on main streets. Look for old railway sidings, brick factory gates, and converted industrial yards."
     },
     sections: [
       {
         kicker: "Part I",
-        heading: "Coffee at the Bridge Before the City Wakes Up",
+        heading: "Start on the Ship, Then Drift Into the Container Yard",
         paragraphs: [
-          "Start at Reichenbachbrücke while the tram bells still echo softly down Fraunhoferstraße. Just beside the bridge sits the tiny round Kiosk an der Reichenbachbrücke, a local fixture that stays open late into the summer nights and wakes up early enough to catch commuters on bicycles.",
-          "Grab a hot coffee and a fresh Butterbrezn, then take two minutes to stand on the bridge itself. Looking south, the river widens from a tidy urban canal into a braided Alpine stream with gravel bars that shift slightly after every spring thaw."
+          "Begin at dusk on Alte Utting, a retired Lake Ammersee passenger steamer somehow lifted onto an old railway bridge in Sendling. Grab a warm drink or street-food plate on the stern deck while DJs warm up and the whole bridge hums with bikes locking up below.",
+          "Five minutes north sits Bahnwärter Thiel, the beating heart of Munich's DIY container culture. Stacked cargo boxes, retired U-Bahn cars, and painted tram wagons house artist studios by day and turn into a maze of outdoor fire barrels, live sets, and deep electronic club rooms once night settles in."
         ],
         tip: {
           warn: false,
-          text: "<strong>Good to know:</strong> Take U1 or U2 to Fraunhoferstraße, then walk three minutes east to the river. Bring a few euros in coins just in case."
+          text: "<strong>Good to know:</strong> Take U3 or U6 to Poccistraße or Implerstraße. Both Alte Utting and Bahnwärter Thiel are free to enter during early evening hours, with club cover kicking in later at night."
         },
-        placeIds: ["reichenbachbruecke-kiosk", "isar-south-walk"]
+        placeIds: ["alte-utting", "bahnwaerter-thiel", "schlachthof-zone"]
       },
       {
         kicker: "Part II",
-        heading: "Down to the Pebbles at Flaucher",
+        heading: "The Neighborhood Club-Bar That Never Pretends",
         paragraphs: [
-          "Following the west bank south past Wittelsbacherbrücke, the apartment facades pull back and chestnut trees close overhead. Within twenty minutes the gravel path feels less like a city park and more like the edge of the foothills.",
-          "By the time you reach the Flaucher, the Isar splits into shallow turquoise channels and broad white stone islands. In July, half the neighborhood grills here until sunset; in crisp winter mornings, it is one of the quietest places in Munich to clear your head and listen to the current."
+          "Just around the corner on Ruppertstraße sits Substanz, a no-nonsense Munich staple that bridges the gap between a lived-in neighborhood bar and a genuine underground venue. Depending on the night, you might walk into a loud indie or punk gig, a packed poetry slam, or a room full of locals arguing over football and records.",
+          "This short stretch between Tumblingerstraße and Ruppertstraße is one of the easiest places in Munich to strike up a conversation without any velvet-rope pretension."
         ],
-        tip: {
-          warn: true,
-          text: "<strong>Heads up:</strong> The Isar is cold and faster than it looks after heavy rain in the Alps. Stick to shallow eddies in summer and respect the wooden weir barriers."
-        },
-        placeIds: ["flaucher-pebbles", "zum-flaucher"]
+        placeIds: ["substanz-club", "schlachthof-night-walk"]
       },
       {
         kicker: "Part III",
-        heading: "Looping Back Through Gärtnerplatz",
+        heading: "Crossing to the Island for Proper Sound",
         paragraphs: [
-          "When your hands are ready to warm up again, cut back north through the side streets of Glockenbachviertel toward Gärtnerplatz. The circular flowerbeds in the middle of the square act like a neighborhood living room whenever the sun breaks through the clouds.",
-          "From here it is an easy wander back to the U-Bahn, or a slow second coffee on one of the quieter side streets like Corneliusstraße or Reichenbachstraße."
+          "When you want to keep going past 2 a.m., follow the river north to Museumsinsel and step inside Blitz Music Club. Built inside the former Kongresshalle beside the Deutsches Museum, Blitz has one of the best-tuned sound systems in Germany and a strict no-photos sticker policy at the door.",
+          "Phones stay in pockets, the lighting stays dark and hypnotic, and the crowd is there strictly for the music. It is the clearest proof that Munich's electronic community runs far deeper than its daytime reputation."
         ],
-        placeIds: ["gaertnerplatz-square"]
+        tip: {
+          warn: true,
+          text: "<strong>Door etiquette:</strong> Arrive in small groups, know who is playing that night, and keep your phone away on the dancefloor. Door staff care about vibe and respect, not dress codes."
+        },
+        placeIds: ["blitz-music-club"]
       }
     ],
-    phrasesTitle: "Heard Along the River",
+    phrasesTitle: "Useful After Dark",
     phrases: [
-      { de: "Grüß Gott, einmal eine Butterbrezn und einen Filterkaffee, bitte.", en: "Hello, one butter pretzel and a filter coffee, please." },
-      { de: "Gehen wir noch ein Stück an der Isar entlang?", en: "Shall we walk a bit further along the Isar?" },
-      { de: "Am Flaucher ist es heute richtig ruhig.", en: "It is really peaceful down at the Flaucher today." },
-      { de: "Servus, bis bald!", en: "Bye, see you soon! (Warm, everyday Munich farewell)" }
+      { de: "Wer legt heute Nacht auf?", en: "Who is DJing tonight?" },
+      { de: "Ist noch Platz draußen an den Feuertonnen?", en: "Is there still room outside by the fire barrels?" },
+      { de: "Kann ich mit Karte zahlen oder nur bar?", en: "Can I pay by card or cash only?" },
+      { de: "Wir sehen uns später auf der Tanzfläche!", en: "See you later on the dancefloor!" }
     ],
     map: {
-      center: [48.1225, 11.5685],
+      center: [48.1245, 11.5640],
       zoom: 13,
       highlights: [
         {
-          id: "reichenbachbruecke-kiosk",
+          id: "alte-utting",
           type: "building",
-          name: "Kiosk an der Reichenbachbrücke",
-          tag: "Riverside Kiosk · Coffee & Snacks",
-          address: "Fraunhoferstraße 46, Isarvorstadt",
-          viertel: "Isarvorstadt",
-          googleMapsQuery: "Kiosk an der Reichenbachbrücke, München",
-          note: "Beloved little circular kiosk right by the bridge. Ideal starting point for an Isar walk with coffee or a cold drink.",
-          coords: [48.1292, 11.5782]
+          name: "Alte Utting",
+          tag: "Bridge Ship Bar · Live Sets & Street Food",
+          address: "Lagerhausstraße 15, Sendling",
+          viertel: "Sendling",
+          googleMapsQuery: "Alte Utting, Lagerhausstraße 15, München",
+          website: "https://alte-utting.de/",
+          note: "A retired lake steamer perched on a railway bridge, packed with food stalls, warm lights, and evening DJ sets.",
+          coords: [48.1204, 11.5563]
         },
         {
-          id: "isar-south-walk",
+          id: "bahnwaerter-thiel",
+          type: "building",
+          name: "Bahnwärter Thiel",
+          tag: "Container Collective · Techno & Studios",
+          address: "Tumblingerstraße 45, Schlachthofviertel",
+          viertel: "Schlachthofviertel",
+          googleMapsQuery: "Bahnwärter Thiel, Tumblingerstraße 45, München",
+          website: "https://www.bahnwaerterthiel.de/",
+          note: "Graffiti-covered shipping containers and old tram wagons forming Munich's signature alternative cultural yard and late-night club.",
+          coords: [48.1219, 11.5535]
+        },
+        {
+          id: "schlachthof-zone",
+          type: "area",
+          name: "Viehhofterrain & Schlachthofviertel",
+          tag: "Alternative Hub · Murals & Containers",
+          address: "Tumblingerstraße & Ruppertstraße, Schlachthofviertel",
+          viertel: "Schlachthofviertel",
+          googleMapsQuery: "Schlachthofviertel, München",
+          note: "Former slaughterhouse grounds turned into Munich's loudest concentration of murals, DIY spaces, and unpolished nightlife.",
+          coords: [
+            [48.1258, 11.5515],
+            [48.1255, 11.5582],
+            [48.1196, 11.5580],
+            [48.1199, 11.5512]
+          ]
+        },
+        {
+          id: "substanz-club",
+          type: "building",
+          name: "Substanz",
+          tag: "Indie Club & Bar · Live Gigs & Slams",
+          address: "Ruppertstraße 28, Schlachthofviertel",
+          viertel: "Schlachthofviertel",
+          googleMapsQuery: "Substanz, Ruppertstraße 28, München",
+          website: "https://substanz-club.de/",
+          note: "Gritty, friendly neighborhood club-bar hosting indie concerts, punk nights, poetry slams, and late conversations.",
+          coords: [48.1246, 11.5553]
+        },
+        {
+          id: "schlachthof-night-walk",
           type: "route",
           dashed: true,
-          name: "Reichenbachbrücke to Flaucher River Walk",
-          tag: "3.8 km · 45 min · Flat Gravel",
-          address: "Reichenbachbrücke → Flauchersteg",
-          viertel: "Isarvorstadt",
-          routeOrigin: "Reichenbachbrücke, München",
-          routeDestination: "Flauchersteg, München",
-          routeWaypoints: ["Wittelsbacherbrücke, München"],
-          note: "An easy, car-free stroll following the west bank of the Isar from the lively Glockenbach edge down into the quiet gravel islands.",
+          name: "Schlachthofviertel to Museumsinsel Night Hop",
+          tag: "2.4 km · 30 min · Late-Night Walk",
+          address: "Bahnwärter Thiel → Alte Utting → Substanz → Blitz",
+          viertel: "Schlachthofviertel",
+          routeOrigin: "Bahnwärter Thiel, München",
+          routeDestination: "Blitz Music Club, Museumsinsel 1, München",
+          routeWaypoints: ["Alte Utting, München", "Substanz, Ruppertstraße 28, München"],
+          note: "A lively night route connecting Munich's container collective, bridge ship bar, indie corner, and island techno club.",
           coords: [
-            [48.1292, 11.5782],
-            [48.1248, 11.5742],
-            [48.1205, 11.5698],
-            [48.1162, 11.5655],
-            [48.1112, 11.5612],
-            [48.1068, 11.5582]
+            [48.1219, 11.5535],
+            [48.1204, 11.5563],
+            [48.1246, 11.5553],
+            [48.1282, 11.5680],
+            [48.1309, 11.5844]
           ]
         },
         {
-          id: "flaucher-pebbles",
-          type: "area",
-          name: "Flaucher Pebble Banks",
-          tag: "River Islands · Walking & Grilling",
-          address: "Isarauen am Flaucher, Untergiesing",
-          viertel: "Untergiesing",
-          googleMapsQuery: "Flaucher, München",
-          note: "Broad Alpine gravel bars and wooden footbridges where Munich feels miles away from traffic.",
-          coords: [
-            [48.1118, 11.5565],
-            [48.1122, 11.5625],
-            [48.1052, 11.5618],
-            [48.1048, 11.5552]
-          ]
-        },
-        {
-          id: "zum-flaucher",
+          id: "blitz-music-club",
           type: "building",
-          name: "Biergarten Zum Flaucher",
-          tag: "Biergarten · Chestnut Trees",
-          address: "Isarauen 8, Untergiesing",
-          viertel: "Untergiesing",
-          googleMapsQuery: "Zum Flaucher, Isarauen 8, München",
-          website: "https://www.zum-flaucher.de/",
-          note: "Classic shaded Biergarten tucked into the Flaucher trees. In traditional Munich style, you may bring your own Brotzeit to the self-service tables.",
-          coords: [48.1064, 11.5579]
-        },
-        {
-          id: "gaertnerplatz-square",
-          type: "area",
-          name: "Gärtnerplatz & Glockenbach",
-          tag: "Neighborhood Square · Cafes",
-          address: "Gärtnerplatz, Glockenbachviertel",
-          viertel: "Glockenbachviertel",
-          googleMapsQuery: "Gärtnerplatz, München",
-          note: "A round, flower-ringed square anchored by the Staatstheater and surrounded by small cafes, bakeries, and friendly evening crowds.",
-          coords: [
-            [48.1327, 11.5746],
-            [48.1329, 11.5776],
-            [48.1307, 11.5778],
-            [48.1305, 11.5748]
-          ]
+          name: "Blitz Music Club",
+          tag: "Electronic Club · No-Photo Dancefloor",
+          address: "Museumsinsel 1, Isarvorstadt",
+          viertel: "Isarvorstadt",
+          googleMapsQuery: "Blitz Music Club, Museumsinsel 1, München",
+          website: "https://www.blitz.club/",
+          note: "Serious electronic music institution on the Isar island with a custom Void sound system and a warm, music-first crowd.",
+          coords: [48.1309, 11.5844]
         }
       ]
     }
   },
   {
-    id: "02-quiet-corners-of-maxvorstadt",
+    id: "02-where-munich-actually-meets",
     number: "02",
     date: "31 DEC 2026",
-    aspect: "Culture, Cinema & Third Places",
-    viertel: "Maxvorstadt · Schwabing",
-    title: "The Slow Afternoon in Maxvorstadt",
-    accentColor: "#B85D3B",
-    lead: "Between the university lecture halls and the museum lawns, Maxvorstadt moves at a softer rhythm than central Marienplatz. Spend an unhurried afternoon here and you will find vintage coffeehouses, independent bookshops, and small cinemas where films still feel like an event.",
+    aspect: "Communities, Activities & Social Rituals",
+    viertel: "Werksviertel · Haidhausen · Obergiesing · Maxvorstadt",
+    title: "Where Munich Actually Meets",
+    accentColor: "#2B6A6C",
+    lead: "Making friends in a new city rarely happens by sitting alone at a quiet cafe table. In Munich, the easiest way in is side-by-side: sharing chalk at a bouldering wall, building a shelf at an open woodshop, standing shoulder-to-shoulder at a neighborhood beer counter, or laughing through an English open-mic night.",
     summary: [
-      { label: "Best Time", value: "Weekday afternoon or Sunday" },
-      { label: "Focus", value: "Art, books, coffee & OmU cinema" },
-      { label: "Budget", value: "€1 Sunday museum + €10 to €18" }
+      { label: "Best Time", value: "Weeknights 18:00 to 22:30" },
+      { label: "Energy", value: "Hands-on, welcoming & low-pressure" },
+      { label: "Budget", value: "€5 to €16 per activity" }
     ],
     hero: {
-      image: "assets/images/02-maxvorstadt-afternoon.jpg",
-      caption: "Warm afternoon light along the classical facades, bookshop tables, and bistro chairs of Maxvorstadt.",
-      credit: "AFTERNOON · MAXVORSTADT"
+      image: "assets/images/02-munich-communities.jpg",
+      caption: "Open craft workshops, cyclists arriving at dusk, and a warm live-music courtyard where strangers become regulars.",
+      credit: "EVENING · HAIDHAUSEN & WERKSVIERTEL"
     },
     storyNote: {
-      label: "Sunday Secret",
-      text: "On Sundays, Munich's major state museums like the Alte Pinakothek and Pinakothek der Moderne cost just €1. It turns a grand art museum into a casual 45-minute drop-in."
+      label: "Community Secret",
+      text: "Show up to the same workshop, bouldering wall, or open mic twice in a row. Munich opens up fast once people recognize your face doing something you genuinely enjoy."
     },
     sections: [
       {
         kicker: "Part I",
-        heading: "One-Euro Paintings and a Wide Open Lawn",
+        heading: "Climb First, Talk Later in the Werksviertel",
         paragraphs: [
-          "Begin at the Kunstareal around the Alte Pinakothek. Even if you only have an hour, dropping in on a Sunday for €1 takes away all the pressure to see every single gallery. Pick two rooms, sit on a wooden bench, and let one painting hold your attention.",
-          "When you step back outside, the wide green lawns between the museums are full of students reading, sketching, or sharing a thermos. It is one of the easiest places in Munich to feel part of the city without needing to spend anything."
+          "Behind Ostbahnhof, the former Pfanni potato-factory grounds have evolved into Werksviertel-Mitte, a dense creative playground of concert halls, food containers, rooftop sheep, and rehearsal spaces. Right in the middle of it sits Boulderwelt München Ost, one of the most reliably social rooms in the city.",
+          "Bouldering removes every bit of small-talk awkwardness: you stare at the same tricky route as the person next to you, trade ideas on a foothold, and twenty minutes later you are grabbing a Spezi together at the cafe tables."
         ],
         tip: {
           warn: false,
-          text: "<strong>Good to know:</strong> Most Munich state museums are closed on Mondays, so plan museum stops for Tuesday through Sunday."
+          text: "<strong>Good to know:</strong> Rental shoes are available at the desk, and weekday evenings between 18:30 and 21:00 have the liveliest social energy."
         },
-        placeIds: ["alte-pinakothek", "kunstareal-zone"]
+        placeIds: ["boulderwelt-ost", "werksviertel-mitte", "werksviertel-haidhausen-walk"]
       },
       {
         kicker: "Part II",
-        heading: "A Vintage Cake Break and Neighborhood Bookshops",
+        heading: "Make Something Real at an Open Workshop",
         paragraphs: [
-          "Walk a few blocks south to Café Jasmin on Steinheilstraße, where the 1950s pastel booths and brass lamps have barely changed in decades. Order a pot of tea or a Melange and linger over a slice of cake while the neighborhood drifts past the tall windows.",
-          "From there, wander up Schellingstraße and Amalienstraße. These parallel streets are packed with independent bookshops, stationery stores, and second-hand finds, including Words' Worth Books for a strong English-language shelf."
+          "Cross under Ostbahnhof into Haidhausen and you will find HEi, the Haus der Eigenarbeit. For decades, this community workshop has opened its doors to anyone who wants to work with wood, metal, ceramics, textiles, or bicycle repairs without owning a garage full of tools.",
+          "Master craftspeople walk the floor to help when you get stuck, and the long workbenches naturally turn solo projects into easy conversations with neighbors."
         ],
-        placeIds: ["cafe-jasmin", "words-worth-books", "maxvorstadt-stroll"]
+        placeIds: ["hei-muenchen"]
       },
       {
         kicker: "Part III",
-        heading: "Ending the Day Under a Small Cinema Marquee",
+        heading: "Standing Counters & Weekly Open Mics",
         paragraphs: [
-          "Munich has a wonderfully loyal independent cinema culture, and many screenings run in original language with subtitles (OmU or OV). Theatiner Filmkunst near Odeonsplatz leans toward European arthouse and French classics, while Arena Filmtheater down in Glockenbach feels like a cozy neighborhood living room.",
-          "Booking a late-afternoon screening turns an ordinary weekday or gray Sunday into a small ritual you will look forward to all week."
+          "To feel Munich's everyday neighborhood warmth, head to Giesinger Bräu's Stehausschank in Obergiesing, where regulars stand at wooden counters over freshly poured local beer and chat across every age group. There are no reserved white-tablecloth corners here, just a friendly local pulse.",
+          "On nights when you want English-friendly creative energy, Lost Weekend on Schellingstraße packs its bookshop-cafe with stand-up comedy, poetry readings, acoustic open mics, and community meetups nearly every week."
         ],
         tip: {
           warn: false,
-          text: "<strong>Cinema shorthand:</strong> Look for <strong>OV</strong> (Original Version, no subtitles) or <strong>OmU</strong> (Original with German subtitles) on Munich cinema schedules."
+          text: "<strong>Check the calendar:</strong> Lost Weekend posts its weekly open mics, comedy nights, and film/book gatherings on its website and Instagram a few days ahead."
         },
-        placeIds: ["theatiner-filmkunst", "arena-filmtheater"]
+        placeIds: ["giesinger-braeu-werk1", "lost-weekend"]
       }
     ],
-    phrasesTitle: "Useful Around Cafes & Cinemas",
+    phrasesTitle: "Easy Icebreakers in Munich",
     phrases: [
-      { de: "Haben Sie noch ein Stück von dem Apfelkuchen?", en: "Do you still have a slice of the apple cake?" },
-      { de: "Läuft der Film heute im Original mit Untertiteln?", en: "Is the film showing in the original language with subtitles today?" },
-      { de: "Ich schaue mich erst mal nur um, danke.", en: "I am just browsing for now, thank you." },
-      { de: "Stimmt so, schönen Abend noch!", en: "Keep the change, have a lovely evening!" }
+      { de: "Hast du einen Tipp für den Zug hier?", en: "Do you have a tip for this move here? (Bouldering icebreaker)" },
+      { de: "Woran arbeitest du gerade?", en: "What are you working on right now? (At an open workshop)" },
+      { de: "Ist hier am Tresen noch ein Plätzchen frei?", en: "Is there still a little spot free here at the counter?" },
+      { de: "Ich bin noch ziemlich neu in München, kommst du oft her?", en: "I am still pretty new in Munich, do you come here often?" }
     ],
     map: {
-      center: [48.1468, 11.5735],
-      zoom: 14,
+      center: [48.1285, 11.5920],
+      zoom: 13,
       highlights: [
         {
-          id: "alte-pinakothek",
+          id: "boulderwelt-ost",
           type: "building",
-          name: "Alte Pinakothek",
-          tag: "Museum · €1 on Sundays",
-          address: "Barer Straße 27, Maxvorstadt",
-          viertel: "Maxvorstadt",
-          googleMapsQuery: "Alte Pinakothek, Barer Straße 27, München",
-          website: "https://www.pinakothek.de/en/visit/alte-pinakothek",
-          note: "One of the world's oldest public art galleries, framed by a welcoming lawn. Closed Mondays; €1 entry every Sunday.",
-          coords: [48.1483, 11.5700]
+          name: "Boulderwelt München Ost",
+          tag: "Bouldering Gym · Social & Beginner-Friendly",
+          address: "Friedenstraße 22a, Berg am Laim",
+          viertel: "Werksviertel",
+          googleMapsQuery: "Boulderwelt München Ost, Friedenstraße 22a, München",
+          website: "https://www.boulderwelt-muenchen-ost.de/",
+          note: "Massive, welcoming bouldering hall in the Werksviertel with a lively cafe deck and constant route resets.",
+          coords: [48.1243, 11.6064]
         },
         {
-          id: "kunstareal-zone",
+          id: "werksviertel-mitte",
           type: "area",
-          name: "Kunstareal Museum Quarter",
-          tag: "Lawns & Galleries · Maxvorstadt",
-          address: "Barer Straße & Theresienstraße, Maxvorstadt",
-          viertel: "Maxvorstadt",
-          googleMapsQuery: "Kunstareal München",
-          website: "https://kunstareal.de/en/",
-          note: "Open, walkable museum district linking the Pinakotheken, Museum Brandhorst, and sunny reading lawns.",
+          name: "Werksviertel-Mitte",
+          tag: "Creative District · Music, Food & Studios",
+          address: "Atelierstraße, Berg am Laim",
+          viertel: "Werksviertel",
+          googleMapsQuery: "Werksviertel-Mitte, München",
+          website: "https://www.werksviertel-mitte.de/",
+          note: "Converted industrial quarter behind Ostbahnhof packed with concert venues, container bars, bouldering, and creative studios.",
           coords: [
-            [48.1508, 11.5672],
-            [48.1506, 11.5752],
-            [48.1456, 11.5748],
-            [48.1459, 11.5668]
+            [48.1275, 11.6015],
+            [48.1272, 11.6095],
+            [48.1218, 11.6092],
+            [48.1221, 11.6012]
           ]
         },
         {
-          id: "cafe-jasmin",
-          type: "building",
-          name: "Café Jasmin",
-          tag: "1950s Coffeehouse · Cake & Tea",
-          address: "Steinheilstraße 20, Maxvorstadt",
-          viertel: "Maxvorstadt",
-          googleMapsQuery: "Café Jasmin, Steinheilstraße 20, München",
-          website: "https://www.cafe-jasmin.com/",
-          note: "Time-capsule 1950s living-room cafe with velvet booths, homemade cakes, and a calm neighborhood buzz.",
-          coords: [48.1481, 11.5656]
-        },
-        {
-          id: "words-worth-books",
-          type: "building",
-          name: "Words' Worth Books",
-          tag: "English Bookshop · Independent",
-          address: "Schellingstraße 3, Maxvorstadt",
-          viertel: "Maxvorstadt",
-          googleMapsQuery: "Words' Worth Books, Schellingstraße 3, München",
-          website: "https://www.wordsworth.de/",
-          note: "Warm, carefully curated English-language independent bookshop right near the university.",
-          coords: [48.1514, 11.5794]
-        },
-        {
-          id: "maxvorstadt-stroll",
+          id: "werksviertel-haidhausen-walk",
           type: "route",
           dashed: true,
-          name: "Museum Lawn to Schellingstraße Stroll",
-          tag: "1.6 km · 22 min · Side Streets",
-          address: "Café Jasmin → Alte Pinakothek → Schellingstraße",
-          viertel: "Maxvorstadt",
-          routeOrigin: "Café Jasmin, Steinheilstraße 20, München",
-          routeDestination: "Words' Worth Books, Schellingstraße 3, München",
-          routeWaypoints: ["Alte Pinakothek, München"],
-          note: "A gentle diagonal walk linking coffee, paintings, and the bookshop row along Schellingstraße.",
+          name: "Werksviertel to HEi Workshop Walk",
+          tag: "1.4 km · 18 min · Under Ostbahnhof",
+          address: "Boulderwelt Ost → Ostbahnhof → HEi Haidhausen",
+          viertel: "Haidhausen",
+          routeOrigin: "Boulderwelt München Ost, Friedenstraße 22a, München",
+          routeDestination: "HEi Haus der Eigenarbeit, Wörthstraße 42, München",
+          routeWaypoints: ["Ostbahnhof, München"],
+          note: "Quick walk from the industrial creative energy of Werksviertel straight into Haidhausen's community workshop.",
           coords: [
-            [48.1481, 11.5656],
-            [48.1483, 11.5700],
-            [48.1498, 11.5746],
-            [48.1514, 11.5794]
+            [48.1243, 11.6064],
+            [48.1271, 11.6042],
+            [48.1280, 11.6010],
+            [48.1292, 11.5955]
           ]
         },
         {
-          id: "theatiner-filmkunst",
+          id: "hei-muenchen",
           type: "building",
-          name: "Theatiner Filmkunst",
-          tag: "Arthouse Cinema · OmU & Classics",
-          address: "Theatinerstraße 32, Altstadt",
-          viertel: "Altstadt",
-          googleMapsQuery: "Theatiner Filmkunst, Theatinerstraße 32, München",
-          website: "https://www.theatiner-film.de/",
-          note: "Single-screen cinema tucked inside a courtyard passage near Odeonsplatz with a thoughtful international program.",
-          coords: [48.1407, 11.5758]
+          name: "HEi (Haus der Eigenarbeit)",
+          tag: "Open Makerspace · Wood, Clay & Metal",
+          address: "Wörthstraße 42, Haidhausen",
+          viertel: "Haidhausen",
+          googleMapsQuery: "HEi Haus der Eigenarbeit, Wörthstraße 42, München",
+          website: "https://www.hei-muenchen.de/",
+          note: "Open public craft workshop where anyone can drop in to build furniture, throw pottery, sew, or fix things with expert help.",
+          coords: [48.1292, 11.5955]
         },
         {
-          id: "arena-filmtheater",
+          id: "giesinger-braeu-werk1",
           type: "building",
-          name: "Arena Filmtheater",
-          tag: "Neighborhood Cinema · Cozy",
-          address: "Hans-Sachs-Straße 7, Glockenbachviertel",
-          viertel: "Glockenbachviertel",
-          googleMapsQuery: "Arena Filmtheater, Hans-Sachs-Straße 7, München",
-          website: "https://www.arena-kino.de/",
-          note: "Intimate independent cinema in Glockenbach with regular OV/OmU screenings and a friendly little bar.",
-          coords: [48.1304, 11.5709]
+          name: "Giesinger Bräu Werk 1",
+          tag: "Neighborhood Brewery · Stehausschank",
+          address: "Martin-Luther-Straße 2, Obergiesing",
+          viertel: "Obergiesing",
+          googleMapsQuery: "Giesinger Bräu, Martin-Luther-Straße 2, München",
+          website: "https://www.giesinger-braeu.de/",
+          note: "Munich's beloved local craft brewery with a lively standing counter and unpretentious Giesing neighborhood crowd.",
+          coords: [48.1169, 11.5798]
+        },
+        {
+          id: "lost-weekend",
+          type: "building",
+          name: "Lost Weekend",
+          tag: "Community Cafe · Open Mics & Comedy",
+          address: "Schellingstraße 3, Maxvorstadt",
+          viertel: "Maxvorstadt",
+          googleMapsQuery: "Lost Weekend, Schellingstraße 3, München",
+          website: "https://www.lostweekend.de/",
+          note: "Busy bookshop-cafe and evening cultural hub hosting English comedy, open mics, poetry nights, and creative meetups.",
+          coords: [48.1513, 11.5795]
         }
       ]
     }
