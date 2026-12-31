@@ -155,22 +155,10 @@
   }
 
   function readStoredPins() {
-    try {
-      const raw = window.localStorage.getItem(BOOKMARKS_STORAGE_KEY);
-      if (!raw) return [];
-      const parsed = JSON.parse(raw);
-      return Array.isArray(parsed) ? parsed : [];
-    } catch (_) {
-      return [];
+    if (window.MunichFavorites && typeof window.MunichFavorites.getPins === "function") {
+      return window.MunichFavorites.getPins();
     }
-  }
-
-  function writeStoredPins(pins) {
-    try {
-      window.localStorage.setItem(BOOKMARKS_STORAGE_KEY, JSON.stringify(pins || []));
-    } catch (_) {
-      // Ignore storage quota / private-mode errors
-    }
+    return [];
   }
 
   function buildFromStaticEpisodes() {
@@ -236,10 +224,7 @@
     });
   }
 
-  function loadAtlasData() {
-    if (window.MunichFavorites) {
-      window.MunichFavorites.load();
-    }
+  function rebuildPlacesFromMemory(shouldFit = false) {
     const staticData = buildFromStaticEpisodes();
     const customPins = readStoredPins().map((bm) => ({
       ...bm,
@@ -253,7 +238,15 @@
     state.places = [...staticData.places, ...customPins];
     sortNewestFirst();
     populateEpisodeDropdown();
-    refreshAll(true);
+    refreshAll(shouldFit);
+  }
+
+  async function loadAtlasData() {
+    rebuildPlacesFromMemory(true);
+    if (window.MunichFavorites) {
+      await window.MunichFavorites.load();
+      rebuildPlacesFromMemory(false);
+    }
   }
 
   function populateEpisodeDropdown() {
@@ -747,6 +740,12 @@
   }
 
   els.addPinBtn.addEventListener("click", () => {
+    if (window.MunichFavorites && !window.MunichFavorites.isAuthenticated()) {
+      window.MunichFavorites.openAuthModal(
+        "Sign in with your username to drop personal pins on the Munich map."
+      );
+      return;
+    }
     if (state.droppingPin || !els.pinForm.hidden) {
       setDropPinMode(false);
     } else {
@@ -758,7 +757,7 @@
   els.cancelDropBtn.addEventListener("click", () => setDropPinMode(false));
   els.pinCancelBtn.addEventListener("click", () => setDropPinMode(false));
 
-  els.pinForm.addEventListener("submit", (e) => {
+  els.pinForm.addEventListener("submit", async (e) => {
     e.preventDefault();
     const name = els.pinName.value.trim();
     const lat = parseFloat(els.pinLat.value);
@@ -793,42 +792,37 @@
       sortOrder: 9999
     };
 
-    const stored = readStoredPins();
-    stored.push(newPin);
-    writeStoredPins(stored);
-
-    state.places.push(newPin);
-    sortNewestFirst();
-    if (isFav && window.MunichFavorites) {
-      window.MunichFavorites.setFavorite(newPin.id, true);
-    }
+    const nextPins = [...readStoredPins(), newPin];
+    const savedOk =
+      window.MunichFavorites &&
+      (await window.MunichFavorites.savePins(nextPins, isFav ? newPin.id : null));
+    if (!savedOk) return;
 
     els.pinForm.reset();
     els.pinFavorite.checked = true;
     setDropPinMode(false);
-    populateEpisodeDropdown();
-    refreshAll(false);
+    rebuildPlacesFromMemory(false);
     focusPlaceOnMap(newPin.id);
   });
 
-  document.addEventListener("click", (e) => {
+  document.addEventListener("click", async (e) => {
     const delBtn = e.target.closest("[data-delete-pin]");
     if (!delBtn) return;
     e.preventDefault();
     const pinId = delBtn.getAttribute("data-delete-pin");
 
-    writeStoredPins(readStoredPins().filter((bm) => bm.id !== pinId));
-    state.places = state.places.filter((p) => p.id !== pinId);
-    if (window.MunichFavorites && window.MunichFavorites.isFavorite(pinId)) {
-      window.MunichFavorites.setFavorite(pinId, false);
-    }
-    populateEpisodeDropdown();
-    refreshAll(false);
+    const remaining = readStoredPins().filter((bm) => bm.id !== pinId);
+    const savedOk =
+      window.MunichFavorites &&
+      (await window.MunichFavorites.savePins(remaining, null, pinId));
+    if (!savedOk) return;
+
+    rebuildPlacesFromMemory(false);
   });
 
-  window.addEventListener("storage", (e) => {
-    if (e.key !== BOOKMARKS_STORAGE_KEY) return;
-    loadAtlasData();
+  window.addEventListener("munich:auth-changed", () => {
+    setDropPinMode(false);
+    rebuildPlacesFromMemory(false);
   });
 
   // =========================================================

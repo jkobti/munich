@@ -22,7 +22,7 @@ jobs:
 
       - name: Check JavaScript syntax
         run: |
-          for f in app.js favorites.js gmaps.js map.js theme.js data/episodes.js; do
+          for f in app.js favorites.js gmaps.js map.js theme.js data/episodes.js api/auth.js api/bookmarks.js api/_lib/store.js; do
             node --check "$f"
           done
 
