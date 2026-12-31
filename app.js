@@ -422,11 +422,11 @@
   // COMPANION STORY MAP
   // =========================================================
   function createBaseMapLayer() {
-    const mode = window.MunichTheme ? window.MunichTheme.getMode() : "light";
+    const mode = window.MunichTheme ? window.MunichTheme.getMode() : "dark";
     if (typeof L.maplibreGL === "function") {
       const styleUrl = window.MunichTheme
         ? window.MunichTheme.mapStyleUrl(mode)
-        : "https://tiles.openfreemap.org/styles/positron";
+        : "https://tiles.openfreemap.org/styles/dark";
       return L.maplibreGL({
         style: styleUrl,
         attribution:

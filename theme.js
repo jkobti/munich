@@ -1,11 +1,11 @@
 /**
  * MÜNCHEN Appearance Mode Manager (`theme.js`)
  *
- * Defaults to the warm sunlit "paper" (light) storytelling mode and lets
- * readers switch to a soft "evening" (dark) mode persistently across pages.
+ * Defaults to the cozy "evening" (dark) storytelling mode and lets readers
+ * switch to sunlit "morning" (light) paper mode persistently across pages.
  */
 (() => {
-  const STORAGE_KEY = "muenchen_color_mode_v1";
+  const STORAGE_KEY = "muenchen_color_mode_v2";
 
   function readStoredMode() {
     try {
@@ -14,11 +14,11 @@
     } catch (_) {
       // Ignore storage errors
     }
-    return "light";
+    return "dark";
   }
 
   function applyMode(mode, persist = true) {
-    const normalized = mode === "dark" ? "dark" : "light";
+    const normalized = mode === "light" ? "light" : "dark";
     document.documentElement.setAttribute("data-color-mode", normalized);
     if (persist) {
       try {
@@ -37,9 +37,9 @@
   }
 
   function getMode() {
-    return document.documentElement.getAttribute("data-color-mode") === "dark"
-      ? "dark"
-      : "light";
+    return document.documentElement.getAttribute("data-color-mode") === "light"
+      ? "light"
+      : "dark";
   }
 
   function toggle() {
