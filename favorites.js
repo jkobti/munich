@@ -70,12 +70,14 @@
     document.querySelectorAll("[data-auth-btn]").forEach((btn) => {
       if (auth.authenticated && auth.user) {
         btn.classList.add("is-signed-in");
-        btn.setAttribute("title", `Signed in as ${auth.user} (click to manage)`);
-        btn.innerHTML = `${userIconSvg(14)}<span>${auth.user}</span>`;
+        btn.setAttribute("aria-label", `Account (${auth.user})`);
+        btn.setAttribute("title", `Signed in as ${auth.user}`);
+        btn.innerHTML = `${userIconSvg(15)}<span class="auth-status-dot" aria-hidden="true"></span>`;
       } else {
         btn.classList.remove("is-signed-in");
+        btn.setAttribute("aria-label", "Sign in");
         btn.setAttribute("title", "Sign in to save places and drop pins");
-        btn.innerHTML = `${userIconSvg(14)}<span>Sign in</span>`;
+        btn.innerHTML = userIconSvg(15);
       }
     });
   }
@@ -112,7 +114,7 @@
               autocomplete="username"
               autocapitalize="none"
               spellcheck="false"
-              placeholder="e.g. joseph or poli"
+              placeholder="Username"
             />
           </label>
           <div class="auth-error" id="auth-error" hidden></div>

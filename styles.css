@@ -1949,10 +1949,28 @@ body.scroll-locked {
    AUTH MODAL, ACCOUNT PILL & SYNC TOAST
    ========================================================================== */
 
+.auth-icon-btn {
+  position: relative;
+  width: 36px;
+  padding: 0;
+  justify-content: center;
+}
+
 [data-auth-btn].is-signed-in {
   border-color: var(--accent-border);
   background: var(--accent-soft);
   color: var(--ink);
+}
+
+.auth-status-dot {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--saved-color);
+  border: 1.5px solid var(--bg-elevated);
 }
 
 .auth-modal-backdrop {
