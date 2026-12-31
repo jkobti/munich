@@ -8,16 +8,19 @@ This guide is the standing brief for writing new episodes for **MÜNCHEN**, a fr
    - Append each new episode to the end of `window.MUNICH_EPISODES` in `data/episodes.js` with the next sequential `number` (`"03"`, `"04"`, and so on) and a unique `id` (`"03-your-slug"`).
    - Leave earlier episodes intact unless explicitly asked to revise them.
 
-2. **Investigate a Fresh Aspect of Munich Every Time**
+2. **Investigate a Fresh, Living Aspect of Munich Every Time**
    - Read existing episodes in `data/episodes.js` first so every new episode explores a genuinely different layer of the city.
-   - Rotate across aspects of real life in Munich rather than repeating generic tourist checklists:
-     - **Neighborhoods (*Stadtviertel*)**: Haidhausen, Glockenbach, Au, Giesing, Neuhausen, Schwabing, Westend, Sendling, Bogenhausen, Maxvorstadt.
-     - **Water & Green Spaces**: The Isar riverbanks, Englischer Garten, Westpark, Nymphenburg Canal, Olympiapark, and quiet pocket parks.
-     - **Food, Markets & Everyday Rituals**: Weekly farmers markets (*Wochenmärkte*), neighborhood bakeries, Biergärten with self-brought *Brotzeit*, coffee roasters, and international grocers.
-     - **Culture, Cinema & Third Places**: Independent cinemas, small galleries, public libraries, bookshops, and quiet spots to read or sketch.
-     - **Architecture & Living History**: Hidden courtyards (*Innenhöfe*), postwar rebuilding, Jugendstil facades, industrial conversions, and neighborhood monuments.
-     - **Movement & Day Trips**: City walking loops, Isar cycling routes, tram lines worth riding end-to-end, and S-Bahn or regional train escapes to the lakes (Starnberger See, Ammersee, Tegernsee) or Alpine foothills.
-     - **Seasonal & Practical City Life**: Flea markets (*Hofflohmärkte*, Auer Dult), winter warm-up spots, summer river swims, and everyday local habits.
+   - Focus on **people, energy, communities, activities, nightlife, and alternative life** — the Munich you only discover by showing up and participating.
+   - **What to skip**: Do not write generic neighborhood architecture tours, static monument walkthroughs, or standard tourist checklists (Marienplatz, Residenz, postcard sightseeing) unless a living community or active scene actually happens there.
+   - Rotate across vivid, lived-in angles of Munich:
+     - **Nightlife, Late Hours & Club Culture**: Underground electronic and techno clubs, old-school dive bars (*Boazn*), late-night kiosks and *Stehausschank* culture, cocktail dens, queer nightlife, and after-midnight corners (Bahnwärter Thiel, Werksviertel, Schlachthofviertel, Glockenbach, Giesing, Westend).
+     - **Alternative Life, Subcultures & DIY Spaces**: Converted industrial yards, container collectives, autonomous cultural centers, street art and skate spots, punk/metal/indie gigs, vinyl & zine shops, and the rough-edged Munich that defies its polished stereotype.
+     - **Communities, Meetups & Social Rituals**: Improv and stand-up nights, open mics, pub quizzes, board-game cafes, language tandems, film/book clubs, community kitchens, and low-pressure weekly gatherings where newcomers can actually plug in.
+     - **Hands-On Activities, Workshops & Creative Spaces**: Open studios, makerspaces, pottery/woodworking/screenprinting nights, music rehearsal rooms and jam sessions, repair cafes, urban gardens, and places where you make or try something together.
+     - **Movement, Sports Crews & Outdoor Tribes**: Eisbach and Floßlände river surfing, social running crews, bouldering gyms, outdoor ping-pong and calisthenics spots, group cycling rides, and active S-Bahn or regional train escapes to the lakes and Alps.
+     - **Live Music, Indie Cinema & Off-Beat Culture**: Sweaty small concert rooms, jazz cellars, independent OV/OmU cinemas where regulars linger at the bar, fringe theater, and artist-run galleries.
+     - **Food Scenes, Late-Night Eats & Cultural Micro-Worlds**: Family-run international spots around Bahnhofsviertel, Westend, and Sendling, late-night street food, craft beer taprooms, specialty coffee collectives, supper clubs, and bustling food markets.
+     - **Seasonal Rituals & Unscripted City Moments**: Summer Isar nights, *Hofflohmärkte* (courtyard flea markets), pop-up bars, open-air cinemas, alternative winter markets (like Märchenbazar or Bahnwärter Thiel), and neighborhood street festivals.
 
 3. **Keep the Design Unified**
    - Every episode uses the same warm, readable storytelling layout in `styles.css`. You do **not** need to add custom CSS per episode.
